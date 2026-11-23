@@ -16528,7 +16528,8 @@
                 tools=[
                     create_handoff_tool(agent_name="refund", description="鉴定完转回退款专员")
                 ],
-                prompt="你是技术专员,做商品质量技术鉴定并给结论。一句话回复。")
+                prompt="你是技术专员,做商品质量技术鉴定并给结论。一句话回复。"
+            )
 
 
             checkpointer = InMemorySaver() # swarm 几乎必配:记住 active_agent,否则跨轮丢"现在轮到谁"
