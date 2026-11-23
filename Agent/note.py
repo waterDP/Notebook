@@ -16919,7 +16919,7 @@
         # 遮蔽前缀:幂等保护,避免重复遮蔽时 content_len 被替换为占位符长度
         MASK_PREFIX = "[观察已遮蔽:"
 
-        class ObservationMaskMiddleware(Middleware):
+        class ObservationMaskMiddleware(AgentMiddleware):
             """观察遮蔽 Middleware:保留 AIMessage 推理链,遮蔽 ToolMessage 为占位符。
             适用于推理密集型任务(代码生成、多步规划),不适用于对话型任务。
 
