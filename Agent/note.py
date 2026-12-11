@@ -2563,7 +2563,7 @@
         print(prompt)
 
     # 👉 动态提示词
-        from langgraph.graph import StateGraph, MessagesState, START
+        from langgraph.graph import StateGraph, MessagesState, START, END
         from langchain_core.messages import SystemMessage, HumanMessage
         from langchain_core.tools import tool
 
@@ -2599,11 +2599,12 @@
 
         graph.add_edge(START, "inject_prompt")
         graph.add_edge("inject_prompt", "agent")
+        graph.add_edge("agent", END)
 
         app = graph.compile()
 
         # 4. 调用
-        result = app.invoke({
+        result = app    .invoke({
             "messages": [HumanMessage("北京天气")],
             "user_role": "expert"  # 动态控制角色
         })
